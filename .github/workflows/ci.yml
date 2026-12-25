@@ -1,0 +1,33 @@
+name: Apify MCP Changelog Radar CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Syntax, Schema & Unit Tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check ESM sources
+        run: npm run check
+      - name: Validate .actor JSON files
+        run: |
+          node -e "
+            const fs = require('fs');
+            for (const f of ['actor.json','input_schema.json','dataset_schema.json','pay_per_event.json']) {
+              JSON.parse(fs.readFileSync('.actor/' + f, 'utf8'));
+              console.log('VALID_JSON', f);
+            }
+          "
+      - name: Run zero-network unit tests
+        run: npm test
