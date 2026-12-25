@@ -1,0 +1,91 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "ecosystem": {
+      "type": "string",
+      "description": "Package registry ecosystem (npm, pypi, crates, or github)."
+    },
+    "packageName": {
+      "type": "string",
+      "description": "Analyzed package identifier or GitHub owner/repo."
+    },
+    "fromVersion": {
+      "type": "string",
+      "description": "Starting version (exclusive lower bound)."
+    },
+    "toVersion": {
+      "type": "string",
+      "description": "Target version (inclusive upper bound)."
+    },
+    "latestVersion": {
+      "type": "string",
+      "description": "Latest published version reported by the registry."
+    },
+    "releasesBetweenCount": {
+      "type": "integer",
+      "description": "Number of releases between fromVersion and toVersion."
+    },
+    "riskLevel": {
+      "type": "string",
+      "description": "Deterministic upgrade risk level: low, medium, high, or critical."
+    },
+    "breakingChanges": {
+      "type": "array",
+      "description": "Detected breaking changes and major-version migration warnings."
+    },
+    "securityFixes": {
+      "type": "array",
+      "description": "Detected CVE, GHSA, and security vulnerability fixes."
+    },
+    "deprecations": {
+      "type": "array",
+      "description": "Deprecated APIs, flags, or runtime targets."
+    },
+    "newFeatures": {
+      "type": "array",
+      "description": "Notable new features added in the version delta."
+    },
+    "migrationNotes": {
+      "type": "array",
+      "description": "Actionable upgrade instructions extracted from release notes."
+    },
+    "tokenOptimizedMarkdown": {
+      "type": "string",
+      "description": "Compact Markdown summary (<2.5 KB total item budget) ready for MCP agent context."
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Upgrade Risk Overview",
+      "transformation": {
+        "fields": [
+          "ecosystem",
+          "packageName",
+          "fromVersion",
+          "toVersion",
+          "latestVersion",
+          "releasesBetweenCount",
+          "riskLevel",
+          "breakingChanges",
+          "securityFixes",
+          "tokenOptimizedMarkdown"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ecosystem": { "label": "Ecosystem", "format": "text" },
+          "packageName": { "label": "Package", "format": "text" },
+          "fromVersion": { "label": "From", "format": "text" },
+          "toVersion": { "label": "To", "format": "text" },
+          "latestVersion": { "label": "Latest", "format": "text" },
+          "releasesBetweenCount": { "label": "Releases", "format": "number" },
+          "riskLevel": { "label": "Risk", "format": "text" },
+          "breakingChanges": { "label": "Breaking", "format": "array" },
+          "securityFixes": { "label": "Security", "format": "array" },
+          "tokenOptimizedMarkdown": { "label": "Agent Digest", "format": "text" }
+        }
+      }
+    }
+  }
+}
