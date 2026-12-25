@@ -1,0 +1,63 @@
+{
+  "title": "MCP Package Changelog & Breaking-Change Radar Input",
+  "description": "Compare releases between fromVersion and toVersion across npm, PyPI, Crates.io, or GitHub Releases. Optimized for AI agents and MCP tool calls (<2.5 KB JSON per package).",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "ecosystem": {
+      "title": "Package Ecosystem",
+      "type": "string",
+      "description": "Select the official registry or GitHub Releases source to query.",
+      "editor": "select",
+      "enum": ["npm", "pypi", "crates", "github"],
+      "enumTitles": ["npm (registry.npmjs.org)", "PyPI (pypi.org)", "Crates.io (Rust)", "GitHub Releases (owner/repo)"],
+      "default": "npm",
+      "prefill": "npm"
+    },
+    "packages": {
+      "title": "Packages to Analyze",
+      "type": "array",
+      "description": "List of package delta queries: { name, fromVersion?, toVersion? }. For ecosystem='github', use 'owner/repo' as name.",
+      "editor": "json",
+      "default": [
+        {
+          "name": "express",
+          "fromVersion": "4.18.2",
+          "toVersion": "4.21.2"
+        }
+      ],
+      "prefill": [
+        {
+          "name": "express",
+          "fromVersion": "4.18.2",
+          "toVersion": "4.21.2"
+        }
+      ]
+    },
+    "maxReleasesPerPackage": {
+      "title": "Max Releases per Package",
+      "type": "integer",
+      "description": "Maximum number of releases inside the version range to inspect per package.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 25,
+      "prefill": 25
+    },
+    "includeMarkdownSummary": {
+      "title": "Include Agent-Ready Markdown Summary",
+      "type": "boolean",
+      "description": "Include a concise tokenOptimizedMarkdown field tailored for MCP / LLM context windows.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "fetchGitHubNotes": {
+      "title": "Enrich npm/PyPI/Crates with GitHub Release Notes",
+      "type": "boolean",
+      "description": "When a package links to a GitHub repository, also fetch matching GitHub release notes for deeper breaking-change and CVE classification (uses 1 extra API call per package).",
+      "editor": "checkbox",
+      "default": false
+    }
+  },
+  "required": ["ecosystem", "packages"]
+}
