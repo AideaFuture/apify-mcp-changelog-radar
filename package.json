@@ -1,0 +1,34 @@
+{
+  "name": "apify-mcp-changelog-radar",
+  "version": "1.0.0",
+  "description": "Ultra-fast, zero-browser Apify Actor & MCP tool that computes compact (<2.5 KB) SemVer changelog deltas, breaking changes, and CVE fixes for npm, PyPI, Crates.io, and GitHub Releases.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AideaFuture",
+  "main": "src/main.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "local": "node src/main.mjs --local",
+    "test": "node --test test/changelog-radar.test.mjs",
+    "check": "node --check src/parser.mjs && node --check src/registries.mjs && node --check src/main.mjs && node --check test/changelog-radar.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "keywords": [
+    "apify",
+    "actor",
+    "mcp",
+    "ai-agent",
+    "changelog",
+    "semver",
+    "breaking-changes",
+    "npm",
+    "pypi",
+    "crates",
+    "github-releases"
+  ]
+}
