@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-mcp-changelog-radar",
+  "title": "MCP Package Changelog & Breaking-Change Radar",
+  "description": "Ultra-fast (<1s), zero-browser changelog delta & breaking-change detector for npm, PyPI, Crates.io, and GitHub Releases. Returns compact (<2.5 KB) JSON migration digests optimized for AI coding agents and MCP servers.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
