@@ -1,0 +1,18 @@
+[
+  {
+    "actor-start": {
+      "eventTitle": "Actor run start",
+      "eventDescription": "Flat base fee per Actor execution to initialize the zero-browser runtime.",
+      "eventPriceUsd": 0.001,
+      "isPrimaryEvent": false
+    }
+  },
+  {
+    "package-delta-analyzed": {
+      "eventTitle": "Package changelog delta analyzed",
+      "eventDescription": "Charged once per successfully analyzed package delta (npm, PyPI, Crates.io, or GitHub Releases) returning a compact <2.5 KB migration digest. Failed lookups are never charged.",
+      "eventPriceUsd": 0.01,
+      "isPrimaryEvent": true
+    }
+  }
+]
